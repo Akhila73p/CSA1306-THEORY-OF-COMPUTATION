@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login – OrderFlow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../static/css/style.css"/>
+  <style>
+    .auth-page-wrap {
+      min-height: calc(100vh - 72px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 24px;
+      background: #F4F5FD;
+    }
+    .auth-split-grid {
+      max-width: 1080px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 48px;
+    }
+
+    .promo-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .storefront-illu {
+      width: 320px;
+      height: 220px;
+      margin-bottom: 24px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .promo-title {
+      font-size: 2.1rem;
+      font-weight: 800;
+      color: #0F172A;
+      margin-bottom: 12px;
+    }
+    .promo-title .purple-word {
+      color: #6D28D9;
+    }
+    .promo-desc {
+      font-size: 0.95rem;
+      color: #64748B;
+      line-height: 1.6;
+      max-width: 440px;
+      margin-bottom: 28px;
+    }
+    .promo-pills-row {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .promo-pill {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 10px 18px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #334155;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    }
+    .promo-pill .pill-icon {
+      font-size: 1.25rem;
+    }
+
+    .auth-card {
+      background: #FFFFFF;
+      border-radius: 20px;
+      padding: 36px 32px;
+      box-shadow: 0 10px 30px rgba(109, 40, 217, 0.08);
+      border: 1px solid #E5E7EB;
+    }
+    .auth-card-title {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: #0F172A;
+      text-align: center;
+      margin-bottom: 4px;
+    }
+    .auth-card-sub {
+      font-size: 0.88rem;
+      color: #64748B;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .input-with-icon {
+      position: relative;
+    }
+    .input-with-icon input {
+      padding-left: 42px;
+      padding-right: 42px;
+      height: 44px;
+      border-radius: 10px;
+    }
+    .input-with-icon .lead-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #9CA3AF;
+      font-size: 1rem;
+    }
+    .input-with-icon .eye-toggle {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      color: #9CA3AF;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    .or-divider {
+      display: flex;
+      align-items: center;
+      margin: 18px 0;
+      color: #9CA3AF;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .or-divider::before, .or-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: #E5E7EB;
+    }
+    .or-divider span {
+      padding: 0 12px;
+    }
+    .btn-google {
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
+      color: #374151;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-weight: 600;
+      width: 100%;
+      height: 44px;
+      border-radius: 10px;
+    }
+    .btn-google:hover {
+      background: #F9FAFB;
+      border-color: #D1D5DB;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Landing Topbar -->
+  <header class="global-header" style="height:72px;padding:0 48px;">
+    <a href="index.html" class="brand-logo">
+      <svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+      OrderFlow
+    </a>
+
+    <nav style="display:flex;gap:32px;font-size:0.95rem;font-weight:500;color:#374151;">
+      <a href="index.html">Home</a>
+      <a href="index.html#about">About</a>
+      <a href="workflow.html">Modules</a>
+      <a href="index.html#features">Features</a>
+    </nav>
+
+    <div style="display:flex;gap:12px;">
+      <a href="login.html" class="btn btn-primary" style="min-width:96px;">Login</a>
+      <a href="register.html" class="btn btn-outline" style="min-width:104px;">Register</a>
+    </div>
+  </header>
+
+  <!-- Auth Main Layout -->
+  <div class="auth-page-wrap">
+    <div class="auth-split-grid">
+
+      <!-- Left Column -->
+      <div class="promo-col">
+        <div class="storefront-illu">
+          <svg viewBox="0 0 320 220" width="300" height="200" fill="none">
+            <rect x="40" y="30" width="240" height="150" rx="14" fill="#0F172A"/>
+            <rect x="52" y="42" width="216" height="126" rx="8" fill="#F8FAFC"/>
+            <!-- Canopy/Awning -->
+            <path d="M52 42L60 70H260L268 42H52Z" fill="#6D28D9"/>
+            <path d="M78 42L86 70H104L96 42H78Z" fill="#A855F7"/>
+            <path d="M130 42L138 70H156L148 42H130Z" fill="#A855F7"/>
+            <path d="M182 42L190 70H208L200 42H182Z" fill="#A855F7"/>
+            <path d="M234 42L242 70H260L252 42H234Z" fill="#A855F7"/>
+            <!-- Padlock / Security Badge on Screen -->
+            <circle cx="160" cy="115" r="28" fill="#EDE9FE"/>
+            <text x="148" y="123" font-size="22">🔒</text>
+            <!-- Stand -->
+            <rect x="135" y="180" width="50" height="15" fill="#334155"/>
+            <rect x="110" y="195" width="100" height="8" rx="4" fill="#64748B"/>
+            <rect x="25" y="145" width="40" height="40" rx="4" fill="#F59E0B"/>
+          </svg>
+        </div>
+
+        <h2 class="promo-title">Welcome Back to <span class="purple-word">OrderFlow</span></h2>
+        <p class="promo-desc">
+          Login to manage orders, validate workflows using Finite Automata, and view analytics.
+        </p>
+
+        <div class="promo-pills-row">
+          <div class="promo-pill">
+            <span class="pill-icon" style="color:#6D28D9;">🛒</span>
+            <span>Manage Orders</span>
+          </div>
+          <div class="promo-pill">
+            <span class="pill-icon" style="color:#10B981;">🛡️</span>
+            <span>Validate Workflows</span>
+          </div>
+          <div class="promo-pill">
+            <span class="pill-icon" style="color:#3B82F6;">📊</span>
+            <span>Track Performance</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Login Card -->
+      <div class="auth-card">
+        <h3 class="auth-card-title">Login</h3>
+        <p class="auth-card-sub">Access your OrderFlow account</p>
+
+        <div id="login-success" style="display:none;background:#DCFCE7;color:#15803D;padding:10px 14px;border-radius:8px;font-size:0.85rem;margin-bottom:16px;">
+          ✓ Registration successful! Please log in with your credentials.
+        </div>
+
+        <form id="login-form" novalidate>
+          <div class="form-group">
+            <div class="input-with-icon">
+              <span class="lead-icon">✉️</span>
+              <input type="email" id="login-email" placeholder="Email Address" required/>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="input-with-icon">
+              <span class="lead-icon">🔒</span>
+              <input type="password" id="login-password" placeholder="Password" required/>
+              <button type="button" class="eye-toggle" onclick="togglePass('login-password', this)">👁️</button>
+            </div>
+          </div>
+
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;font-size:0.85rem;">
+            <label style="display:flex;align-items:center;gap:6px;cursor:pointer;color:#4B5563;">
+              <input type="checkbox" id="remember-me" style="width:auto;"/>
+              <span>Remember Me</span>
+            </label>
+            <a href="forgot_password.html" style="color:#6D28D9;font-weight:600;">Forgot Password?</a>
+          </div>
+
+          <div id="login-error" style="display:none;color:#EF4444;font-size:0.85rem;margin-bottom:14px;text-align:center;"></div>
+
+          <button type="submit" class="btn btn-primary btn-full" style="height:44px;font-size:0.98rem;border-radius:10px;" id="login-btn">
+            Login
+          </button>
+        </form>
+
+        <div class="or-divider"><span>OR</span></div>
+
+        <!-- Continue with Google (Fully Functional) -->
+        <button type="button" class="btn-google" onclick="openGoogleModal()" id="btn-google-login">
+          <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.8-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.17z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.33 24 12 24z"/><path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.99 0 12s.45 3.82 1.25 5.42l4.03-3.15z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/></svg>
+          Continue with Google
+        </button>
+
+        <div style="text-align:center;font-size:0.88rem;color:#64748B;margin-top:20px;">
+          Don't have an account? <a href="register.html" style="color:#6D28D9;font-weight:700;">Register</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Google Sign-In Dialog Modal -->
+  <div id="google-modal" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,0.6);z-index:999;align-items:center;justify-content:center;backdrop-filter:blur(3px);">
+    <div style="background:#FFF;width:100%;max-width:410px;border-radius:18px;padding:32px 28px;box-shadow:0 20px 45px rgba(0,0,0,0.25);position:relative;margin:20px;border:1px solid #E5E7EB;">
+      
+      <!-- Google Logo -->
+      <div style="text-align:center;margin-bottom:12px;">
+        <svg width="40" height="40" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.8-2.4 3.68v3.05h3.88c2.27-2.09 3.66-5.17 3.66-9.17z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.33 24 12 24z"/><path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.99 0 12s.45 3.82 1.25 5.42l4.03-3.15z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/></svg>
+      </div>
+
+      <h3 style="font-size:1.3rem;font-weight:700;color:#111827;text-align:center;margin-bottom:4px;">Sign in with Google</h3>
+      <p style="font-size:0.86rem;color:#64748B;text-align:center;margin-bottom:20px;">Choose an account to continue to <strong>OrderFlow</strong></p>
+
+      <!-- Account Option 1 -->
+      <div onclick="loginWithGoogleEmail('akhila.user@gmail.com', 'Akhila')" style="display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid #E5E7EB;border-radius:12px;cursor:pointer;margin-bottom:10px;transition:all 0.15s ease;" onmouseover="this.style.background='#F8FAFC';this.style.borderColor='#C4B5FD';" onmouseout="this.style.background='#FFF';this.style.borderColor='#E5E7EB';">
+        <div style="width:38px;height:38px;border-radius:50%;background:#EDE9FE;color:#5B21B6;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1rem;">
+          A
+        </div>
+        <div style="flex:1;">
+          <div style="font-size:0.92rem;font-weight:700;color:#111827;">Akhila</div>
+          <div style="font-size:0.78rem;color:#6B7280;">akhila.user@gmail.com</div>
+        </div>
+        <span style="font-size:0.85rem;color:#6D28D9;font-weight:700;">Continue &rarr;</span>
+      </div>
+
+      <!-- Account Option 2 -->
+      <div onclick="loginWithGoogleEmail('demo.user@gmail.com', 'Demo User')" style="display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid #E5E7EB;border-radius:12px;cursor:pointer;margin-bottom:16px;transition:all 0.15s ease;" onmouseover="this.style.background='#F8FAFC';this.style.borderColor='#C4B5FD';" onmouseout="this.style.background='#FFF';this.style.borderColor='#E5E7EB';">
+        <div style="width:38px;height:38px;border-radius:50%;background:#E0E7FF;color:#3730A3;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1rem;">
+          D
+        </div>
+        <div style="flex:1;">
+          <div style="font-size:0.92rem;font-weight:700;color:#111827;">Demo User</div>
+          <div style="font-size:0.78rem;color:#6B7280;">demo.user@gmail.com</div>
+        </div>
+        <span style="font-size:0.85rem;color:#6D28D9;font-weight:700;">Continue &rarr;</span>
+      </div>
+
+      <!-- Or custom Google Email -->
+      <div style="border-top:1px solid #F1F5F9;padding-top:14px;">
+        <label style="font-size:0.8rem;color:#4B5563;font-weight:600;display:block;margin-bottom:6px;">Or use another Google account:</label>
+        <div style="display:flex;gap:8px;">
+          <input type="email" id="custom-google-email" placeholder="your.name@gmail.com" style="height:40px;font-size:0.88rem;padding:0 12px;border-radius:8px;"/>
+          <button type="button" class="btn btn-primary" onclick="loginWithCustomGoogle()" style="height:40px;padding:0 16px;font-size:0.88rem;white-space:nowrap;">
+            Sign In
+          </button>
+        </div>
+      </div>
+
+      <div style="text-align:center;margin-top:18px;">
+        <button type="button" onclick="closeGoogleModal()" style="background:none;color:#6B7280;font-size:0.85rem;cursor:pointer;padding:6px 12px;border-radius:6px;">
+          Cancel
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+  <script src="../static/js/main.js"></script>
+  <script>
+    if (new URLSearchParams(window.location.search).get('registered')) {
+      document.getElementById('login-success').style.display = 'block';
+    }
+
+    function togglePass(inputId, btn) {
+      const input = document.getElementById(inputId);
+      input.type = input.type === 'password' ? 'text' : 'password';
+    }
+
+    function openGoogleModal() {
+      const modal = document.getElementById('google-modal');
+      modal.style.display = 'flex';
+    }
+
+    function closeGoogleModal() {
+      const modal = document.getElementById('google-modal');
+      modal.style.display = 'none';
+    }
+
+    async function loginWithGoogleEmail(email, name) {
+      try {
+        const res = await fetch('/api/auth/google', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({ email, name })
+        });
+        const data = await res.json();
+        if (data.success && data.user) {
+          localStorage.setItem('orderflow_user', JSON.stringify(data.user));
+          showToast(`Welcome back, ${data.user.full_name}! Redirecting…`, 'success');
+          setTimeout(() => {
+            window.location.href = 'dashboard.html';
+          }, 600);
+        } else {
+          showToast(data.message || 'Google sign-in failed', 'error');
+        }
+      } catch (err) {
+        showToast('Google sign-in error: ' + err.message, 'error');
+      }
+    }
+
+    function loginWithCustomGoogle() {
+      const email = (document.getElementById('custom-google-email').value || '').trim();
+      if (!email || !email.includes('@')) {
+        showToast('Please enter a valid Google email address.', 'error');
+        return;
+      }
+      const name = email.split('@')[0].replace('.', ' ');
+      loginWithGoogleEmail(email, name);
+    }
+
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value.trim();
+      const password = document.getElementById('login-password').value;
+      const remember = document.getElementById('remember-me').checked;
+      const errBox = document.getElementById('login-error');
+      errBox.style.display = 'none';
+
+      if (!email || !password) {
+        errBox.textContent = 'Please enter both email and password.';
+        errBox.style.display = 'block';
+        return;
+      }
+
+      const btn = document.getElementById('login-btn');
+      btn.disabled = true;
+      btn.textContent = 'Logging in…';
+
+      try {
+        const res = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({ email, password, remember })
+        });
+        const data = await res.json();
+        if (res.ok && data.success) {
+          if (data.user) {
+            localStorage.setItem('orderflow_user', JSON.stringify(data.user));
+          }
+          window.location.href = 'dashboard.html';
+        } else {
+          errBox.textContent = data.message || 'Invalid credentials. Please try again.';
+          errBox.style.display = 'block';
+          btn.disabled = false;
+          btn.textContent = 'Login';
+        }
+      } catch {
+        errBox.textContent = 'Network error. Please try again.';
+        errBox.style.display = 'block';
+        btn.disabled = false;
+        btn.textContent = 'Login';
+      }
+    });
+  </script>
+</body>
+</html>

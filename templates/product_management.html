@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Product Management – OrderFlow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../static/css/style.css"/>
+</head>
+<body>
+
+  <!-- Topbar Header -->
+  <div id="header-placeholder"></div>
+
+  <!-- App Layout -->
+  <div class="app-container">
+    <div id="sidebar-placeholder" data-page="product_management"></div>
+
+    <main class="content-pane">
+      <div class="page-header-box" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;">
+        <div>
+          <h1 class="page-title" style="display:flex;align-items:center;gap:10px;">
+            <span>🏷️</span> Product Management
+          </h1>
+          <p class="page-subtitle">Add, edit, delete, and view catalog inventory products.</p>
+        </div>
+        <button class="btn btn-primary" id="add-product-btn" style="height:42px;display:inline-flex;align-items:center;gap:6px;">
+          <span>+</span> Add Product
+        </button>
+      </div>
+
+      <!-- Products Table Card -->
+      <div class="card" style="padding:0;overflow:hidden;">
+        <div class="table-wrapper">
+          <table id="products-table">
+            <thead>
+              <tr>
+                <th style="width:130px;">Product ID</th>
+                <th>Product Name</th>
+                <th>Category</th>
+                <th>Price (₹)</th>
+                <th>Stock</th>
+                <th style="text-align:center;width:150px;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="products-tbody">
+              <tr>
+                <td colspan="6" class="empty-state">
+                  <div class="empty-icon">🏷️</div>
+                  <div class="empty-title">No products added yet</div>
+                  <div class="empty-desc">Click 'Add Product' above to create your first catalog item.</div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Add/Edit Product Modal -->
+  <div class="modal-overlay" id="product-modal">
+    <div class="modal-card" style="max-width:540px;text-align:left;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;">
+        <h3 class="card-title" id="modal-title" style="margin-bottom:0;">Add Product</h3>
+        <button type="button" id="product-modal-close" style="background:none;border:none;font-size:1.2rem;cursor:pointer;color:#9CA3AF;">✕</button>
+      </div>
+
+      <form id="product-form" novalidate>
+        <input type="hidden" id="edit-id"/>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="p-name">Product Name *</label>
+            <input type="text" id="p-name" placeholder="e.g. Wireless Mouse" required/>
+            <span class="form-error" id="err-p-name" style="display:none;color:#EF4444;font-size:0.78rem;margin-top:3px;">Product name is required.</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="p-category">Category *</label>
+            <select id="p-category" required style="height:42px;">
+              <option value="">Select category</option>
+              <option value="Electronics">Electronics</option>
+              <option value="Clothing">Clothing</option>
+              <option value="Food">Food</option>
+              <option value="Books">Books</option>
+              <option value="Other">Other</option>
+            </select>
+            <span class="form-error" id="err-p-category" style="display:none;color:#EF4444;font-size:0.78rem;margin-top:3px;">Category is required.</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="p-desc">Description</label>
+          <textarea id="p-desc" rows="2" placeholder="Brief product description…"></textarea>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="p-price">Price (₹) *</label>
+            <input type="number" id="p-price" step="0.01" min="0" placeholder="0.00" required/>
+            <span class="form-error" id="err-p-price" style="display:none;color:#EF4444;font-size:0.78rem;margin-top:3px;">Enter a valid price.</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="p-stock">Stock Quantity *</label>
+            <input type="number" id="p-stock" min="0" placeholder="0" required/>
+            <span class="form-error" id="err-p-stock" style="display:none;color:#EF4444;font-size:0.78rem;margin-top:3px;">Enter a valid stock quantity.</span>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom:20px;">
+          <label class="form-label" for="p-image">Image URL (optional)</label>
+          <input type="url" id="p-image" placeholder="https://example.com/product.jpg"/>
+        </div>
+
+        <div style="display:flex;justify-content:flex-end;gap:12px;">
+          <button type="button" class="btn btn-outline" id="product-modal-cancel">Cancel</button>
+          <button type="button" class="btn btn-primary" id="product-save-btn">Save Product</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Confirm Modal -->
+  <div class="modal-overlay" id="delete-modal">
+    <div class="modal-card" style="max-width:380px;text-align:center;">
+      <div style="font-size:2.5rem;margin-bottom:12px;">🗑️</div>
+      <h3 style="margin-bottom:8px;font-size:1.25rem;">Delete Product?</h3>
+      <p style="margin-bottom:24px;color:#6B7280;font-size:0.9rem;">This action cannot be undone and will permanently remove this product from inventory.</p>
+      <div style="display:flex;gap:12px;justify-content:center;">
+        <button type="button" class="btn btn-outline" id="delete-cancel" style="min-width:100px;">Cancel</button>
+        <button type="button" class="btn btn-danger" id="delete-confirm" style="min-width:100px;background:#EF4444;color:#fff;border:none;border-radius:8px;cursor:pointer;">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+  <script src="../static/js/main.js"></script>
+  <script>
+    let productsList = [];
+    let deletingId = null;
+
+    async function loadProducts() {
+      try {
+        const res = await fetch('/api/products');
+        const data = await res.json();
+        productsList = data.products || [];
+        renderProducts();
+      } catch {
+        document.getElementById('products-tbody').innerHTML =
+          `<tr><td colspan="6" class="empty-state"><p>Failed to load products.</p></td></tr>`;
+      }
+    }
+
+    function renderProducts() {
+      const tbody = document.getElementById('products-tbody');
+      if (!productsList.length) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" class="empty-state">
+              <div class="empty-icon">🏷️</div>
+              <div class="empty-title">No products added yet</div>
+              <div class="empty-desc">Click 'Add Product' above to create your first catalog item.</div>
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = productsList.map(p => `
+        <tr>
+          <td><strong style="color:#5B21B6;">${p.product_id || ('PROD-' + p.id)}</strong></td>
+          <td><strong>${p.name}</strong></td>
+          <td><span class="badge badge-confirmed">${p.category || 'General'}</span></td>
+          <td><strong>${formatCurrency(p.price)}</strong></td>
+          <td>${p.stock_quantity ?? 0}</td>
+          <td style="text-align:center;">
+            <div style="display:inline-flex;gap:8px;">
+              <button type="button" class="btn btn-outline btn-sm" onclick="openEdit(${p.id})">✏️ Edit</button>
+              <button type="button" class="btn btn-outline btn-sm" style="color:#DC2626;border-color:#FCA5A5;" onclick="openDelete(${p.id})">🗑️</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function openAdd() {
+      document.getElementById('modal-title').textContent = 'Add Product';
+      document.getElementById('edit-id').value = '';
+      document.getElementById('product-form').reset();
+      document.querySelectorAll('.form-error').forEach(el => el.style.display = 'none');
+      document.getElementById('product-modal').classList.add('open');
+    }
+
+    function openEdit(id) {
+      const p = productsList.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById('modal-title').textContent = 'Edit Product';
+      document.getElementById('edit-id').value = id;
+      document.getElementById('p-name').value = p.name;
+      document.getElementById('p-category').value = p.category || '';
+      document.getElementById('p-desc').value = p.description || '';
+      document.getElementById('p-price').value = p.price;
+      document.getElementById('p-stock').value = p.stock_quantity;
+      document.getElementById('p-image').value = p.image_url || '';
+      document.querySelectorAll('.form-error').forEach(el => el.style.display = 'none');
+      document.getElementById('product-modal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('product-modal').classList.remove('open');
+    }
+
+    function openDelete(id) {
+      deletingId = id;
+      document.getElementById('delete-modal').classList.add('open');
+    }
+
+    document.getElementById('add-product-btn').addEventListener('click', openAdd);
+    document.getElementById('product-modal-close').addEventListener('click', closeModal);
+    document.getElementById('product-modal-cancel').addEventListener('click', closeModal);
+    document.getElementById('delete-cancel').addEventListener('click', () => document.getElementById('delete-modal').classList.remove('open'));
+    document.getElementById('delete-modal').addEventListener('click', e => {
+      if (e.target === document.getElementById('delete-modal')) document.getElementById('delete-modal').classList.remove('open');
+    });
+
+    document.getElementById('product-save-btn').addEventListener('click', async () => {
+      const name = document.getElementById('p-name').value.trim();
+      const category = document.getElementById('p-category').value;
+      const price = parseFloat(document.getElementById('p-price').value);
+      const stock = parseInt(document.getElementById('p-stock').value);
+
+      let valid = true;
+      const setErr = (id, show) => {
+        const el = document.getElementById(id);
+        if (el) el.style.display = show ? 'block' : 'none';
+        if (show) valid = false;
+      };
+
+      setErr('err-p-name', !name);
+      setErr('err-p-category', !category);
+      setErr('err-p-price', isNaN(price) || price < 0);
+      setErr('err-p-stock', isNaN(stock) || stock < 0);
+      if (!valid) return;
+
+      const payload = {
+        name,
+        category,
+        description: document.getElementById('p-desc').value.trim(),
+        price,
+        stock_quantity: stock,
+        image_url: document.getElementById('p-image').value.trim() || null,
+      };
+
+      const editId = document.getElementById('edit-id').value;
+      const url = editId ? `/api/products/${editId}` : '/api/products';
+      const method = editId ? 'PUT' : 'POST';
+
+      try {
+        const res = await fetch(url, {
+          method,
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (res.ok && data.success) {
+          showToast(editId ? 'Product updated successfully.' : 'Product added successfully.', 'success');
+          closeModal();
+          loadProducts();
+        } else {
+          showToast(data.message || 'Failed to save product.', 'error');
+        }
+      } catch {
+        showToast('Network error while saving product.', 'error');
+      }
+    });
+
+    document.getElementById('delete-confirm').addEventListener('click', async () => {
+      if (!deletingId) return;
+      try {
+        const res = await fetch(`/api/products/${deletingId}`, { method: 'DELETE' });
+        const data = await res.json();
+        if (res.ok && data.success) {
+          showToast('Product deleted.', 'success');
+          document.getElementById('delete-modal').classList.remove('open');
+          loadProducts();
+        } else {
+          showToast(data.message || 'Failed to delete.', 'error');
+        }
+      } catch {
+        showToast('Network error while deleting product.', 'error');
+      }
+    });
+
+    async function init() {
+      await checkAuth();
+      loadProducts();
+    }
+    document.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>

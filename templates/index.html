@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>OrderFlow – Intelligent E-Commerce Order Management &amp; Workflow Validation System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../static/css/style.css"/>
+  <style>
+    /* Landing Nav */
+    .landing-header {
+      background: #FFFFFF;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      border-bottom: 1px solid #F3F4F6;
+    }
+    .landing-nav-links {
+      display: flex;
+      gap: 32px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #374151;
+    }
+    .landing-nav-links a:hover {
+      color: var(--primary-accent);
+    }
+    .landing-nav-links a.active {
+      color: var(--primary-accent);
+      font-weight: 700;
+      border-bottom: 2px solid var(--primary-accent);
+      padding-bottom: 4px;
+    }
+
+    /* Hero Section */
+    .hero-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 60px 24px 40px;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      align-items: center;
+      gap: 48px;
+    }
+    .hero-headline {
+      font-size: 2.65rem;
+      font-weight: 800;
+      line-height: 1.22;
+      color: #0F172A;
+      margin-bottom: 16px;
+    }
+    .hero-headline .purple-text {
+      color: #6D28D9;
+    }
+    .hero-subhead {
+      font-size: 1.05rem;
+      color: #64748B;
+      line-height: 1.6;
+      margin-bottom: 32px;
+      max-width: 520px;
+    }
+    .hero-btn-row {
+      display: flex;
+      gap: 16px;
+    }
+
+    /* Mockup Monitor Graphic */
+    .monitor-mockup-wrap {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+    .monitor-frame {
+      background: #111827;
+      border-radius: 20px;
+      padding: 14px 14px 28px;
+      box-shadow: 0 25px 50px -12px rgba(109, 40, 217, 0.25);
+      width: 100%;
+      max-width: 520px;
+      position: relative;
+    }
+    .monitor-screen {
+      background: #F8FAFC;
+      border-radius: 12px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 130px 1fr;
+      height: 290px;
+    }
+    .mock-sidebar {
+      background: #1E0836;
+      padding: 14px 10px;
+      color: #FFF;
+      font-size: 0.65rem;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .mock-sidebar-item {
+      padding: 6px 10px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: rgba(255,255,255,0.7);
+    }
+    .mock-sidebar-item.active {
+      background: #6D28D9;
+      color: #FFF;
+      font-weight: 700;
+    }
+    .mock-content {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .mock-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #1E293B;
+    }
+    .mock-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .mock-stat {
+      background: #FFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 6px;
+      padding: 8px 6px;
+      text-align: center;
+    }
+    .mock-stat-num {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #0F172A;
+    }
+    .mock-stat-lbl {
+      font-size: 0.6rem;
+      color: #64748B;
+    }
+    .mock-stepper {
+      background: #FFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 8px;
+      padding: 12px;
+    }
+    .mock-stepper-title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .mock-steps-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.6rem;
+      color: #475569;
+    }
+    .mock-step-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #6D28D9;
+      color: #FFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.55rem;
+      margin: 0 auto 3px;
+    }
+
+    /* Monitor Stand */
+    .monitor-stand {
+      width: 70px;
+      height: 35px;
+      background: #334155;
+      margin: 0 auto;
+    }
+    .monitor-base {
+      width: 140px;
+      height: 10px;
+      background: #475569;
+      border-radius: 4px;
+      margin: 0 auto;
+    }
+
+    /* 3D Decorative Assets around Monitor */
+    .deco-box-1 {
+      position: absolute;
+      bottom: -15px;
+      left: 10px;
+      width: 60px;
+      height: 50px;
+      background: #FBBF24;
+      border-radius: 4px;
+      box-shadow: 0 10px 15px rgba(0,0,0,0.15);
+      border-top: 4px solid #F59E0B;
+    }
+    .deco-box-2 {
+      position: absolute;
+      bottom: -15px;
+      left: 65px;
+      width: 48px;
+      height: 40px;
+      background: #F59E0B;
+      border-radius: 4px;
+      box-shadow: 0 10px 15px rgba(0,0,0,0.15);
+    }
+    .deco-bag {
+      position: absolute;
+      bottom: -15px;
+      right: 15px;
+      width: 64px;
+      height: 80px;
+      background: #6D28D9;
+      border-radius: 6px;
+      box-shadow: 0 10px 20px rgba(109,40,217,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFF;
+      font-size: 1.5rem;
+    }
+
+    /* Features Grid */
+    .features-row {
+      max-width: 1240px;
+      margin: 30px auto 70px;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .feature-box {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.03);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .feature-box:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px -6px rgba(109, 40, 217, 0.12);
+    }
+    .feature-icon-circle {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: #F3E8FF;
+      color: #6D28D9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      margin-bottom: 16px;
+    }
+    .feature-box h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #0F172A;
+      margin-bottom: 8px;
+    }
+    .feature-box p {
+      font-size: 0.85rem;
+      color: #64748B;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="landing-header">
+    <a href="index.html" class="brand-logo">
+      <svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+      OrderFlow
+    </a>
+
+    <nav class="landing-nav-links">
+      <a href="index.html" class="active">Home</a>
+      <a href="#about">About</a>
+      <a href="workflow.html">Modules</a>
+      <a href="#features">Features</a>
+    </nav>
+
+    <div style="display:flex;gap:12px;">
+      <a href="login.html" class="btn btn-outline" style="min-width:96px;">Login</a>
+      <a href="register.html" class="btn btn-primary" style="min-width:104px;">Register</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-container" id="about">
+    <div>
+      <h1 class="hero-headline">
+        Intelligent E-Commerce<br/>
+        Order Management &amp;<br/>
+        <span class="purple-text">Workflow Validation System</span><br/>
+        Using Finite Automata
+      </h1>
+      <p class="hero-subhead">
+        Manage orders, validate workflow transitions, detect exceptions, and monitor the entire order lifecycle with a formal, reliable and automata-based approach.
+      </p>
+      <div class="hero-btn-row">
+        <a href="register.html" class="btn btn-primary" style="padding:14px 28px;font-size:1rem;border-radius:10px;">
+          Get Started &rarr;
+        </a>
+        <a href="workflow.html" class="btn btn-outline" style="padding:14px 28px;font-size:1rem;border-radius:10px;">
+          View Workflow
+        </a>
+      </div>
+    </div>
+
+    <!-- Product Mockup Card Matching Page 2 Screenshot -->
+    <div class="monitor-mockup-wrap">
+      <div class="monitor-frame">
+        <div class="monitor-screen">
+          <div class="mock-sidebar">
+            <div style="font-weight:800;font-size:0.75rem;margin-bottom:8px;color:#A855F7;">OrderFlow</div>
+            <div class="mock-sidebar-item active">🏠 Dashboard</div>
+            <div class="mock-sidebar-item">🛒 Place Order</div>
+            <div class="mock-sidebar-item">📦 My Orders</div>
+            <div class="mock-sidebar-item">📍 Track Order</div>
+            <div class="mock-sidebar-item">📊 Analytics</div>
+          </div>
+          <div class="mock-content">
+            <div class="mock-header">
+              <span>Order Dashboard</span>
+              <span>🔔 👤</span>
+            </div>
+            <div class="mock-stats">
+              <div class="mock-stat">
+                <div style="font-size:0.75rem;">🛒</div>
+                <div class="mock-stat-num">128</div>
+                <div class="mock-stat-lbl">Total Orders</div>
+              </div>
+              <div class="mock-stat">
+                <div style="font-size:0.75rem;color:#10B981;">✔</div>
+                <div class="mock-stat-num">102</div>
+                <div class="mock-stat-lbl">Delivered</div>
+              </div>
+              <div class="mock-stat">
+                <div style="font-size:0.75rem;color:#EF4444;">⚠️</div>
+                <div class="mock-stat-num">8</div>
+                <div class="mock-stat-lbl">Exceptions</div>
+              </div>
+              <div class="mock-stat">
+                <div style="font-size:0.75rem;color:#6D28D9;">📊</div>
+                <div class="mock-stat-num">92%</div>
+                <div class="mock-stat-lbl">Success Rate</div>
+              </div>
+            </div>
+            <div class="mock-stepper">
+              <div class="mock-stepper-title">Order Tracking</div>
+              <div class="mock-steps-row">
+                <div><div class="mock-step-dot">✓</div>Placed</div>
+                <div><div class="mock-step-dot">✓</div>Payment Verified</div>
+                <div><div class="mock-step-dot">✓</div>Confirmed</div>
+                <div><div class="mock-step-dot" style="background:#E2E8F0;color:#64748B;">•</div>Shipped</div>
+                <div><div class="mock-step-dot" style="background:#E2E8F0;color:#64748B;">•</div>Delivered</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="monitor-stand"></div>
+        <div class="monitor-base"></div>
+      </div>
+
+      <!-- Parcel boxes & shopping bag illustration accents -->
+      <div class="deco-box-1"></div>
+      <div class="deco-box-2"></div>
+      <div class="deco-bag">🛒</div>
+    </div>
+  </section>
+
+  <!-- Feature Cards Row -->
+  <section class="features-row" id="features">
+    <div class="feature-box">
+      <div class="feature-icon-circle">🛍️</div>
+      <h3>Order Management</h3>
+      <p>Seamlessly place, manage, and process customer orders with full inventory tracking.</p>
+    </div>
+
+    <div class="feature-box">
+      <div class="feature-icon-circle">🛡️</div>
+      <h3>Workflow Validation</h3>
+      <p>Enforce strict Finite Automata state transitions to prevent illegal state changes.</p>
+    </div>
+
+    <div class="feature-box">
+      <div class="feature-icon-circle">📍</div>
+      <h3>Order Tracking</h3>
+      <p>Visual 6-stage delivery timeline with real-time tracking from Placed to Delivered.</p>
+    </div>
+
+    <div class="feature-box">
+      <div class="feature-icon-circle">📊</div>
+      <h3>Analytics Dashboard</h3>
+      <p>Live metrics, state distribution, order trends, and workflow exception audits.</p>
+    </div>
+  </section>
+
+</body>
+</html>
