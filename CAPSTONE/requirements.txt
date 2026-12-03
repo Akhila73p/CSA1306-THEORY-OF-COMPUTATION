@@ -1,7 +1,0 @@
-# OrderFlow Dependencies
-Flask>=2.3.0
-Werkzeug>=2.3.0
-python-dotenv>=1.0.0
-gunicorn>=21.2.0
-# Optional for MySQL:
-PyMySQL>=1.1.0
